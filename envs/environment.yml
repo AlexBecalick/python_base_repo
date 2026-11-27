@@ -1,0 +1,11 @@
+# Conda env. Thin on purpose: pyproject.toml lists the Python packages.
+# Put only non-pip packages (compilers, system libraries) here.
+name: my-project
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      # Relative to this file: conda runs pip from envs/.
+      - -e "../[dev]"
